@@ -1,0 +1,7 @@
+[versions]
+kotlin = "2.5.0"
+
+[libraries]
+
+[plugins]
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
