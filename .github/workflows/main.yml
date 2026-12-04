@@ -13,6 +13,9 @@ jobs:
         with:
           channel: 'stable'
       - run: flutter create .
+      - run: |
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 37/g' android/app/build.gradle*
+          sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 37/g' android/app/build.gradle*
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
