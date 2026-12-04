@@ -28,7 +28,7 @@ dependencies:
   path_provider: ^2.1.5
   path: ^1.9.0
   uuid: ^4.5.1
-  intl: ^0.20.2
+  intl: ^0.19.0
 
   # Android Share Intent Integration
   receive_sharing_intent: ^1.8.1
