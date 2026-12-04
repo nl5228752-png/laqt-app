@@ -46,7 +46,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
-          crossAxisAlignment: CrossAlignment.stretch,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
               padding: const EdgeInsets.all(20),
@@ -115,7 +115,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
-                  crossAxisAlignment: CrossAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
                       'هل لديك كود تفعيل؟',

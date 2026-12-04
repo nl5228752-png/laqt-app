@@ -30,7 +30,7 @@ class AppTheme {
           fontFamily: 'Tajawal',
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: surfaceColor,
         elevation: 1,
         shape: RoundedRectangleBorder(

@@ -39,7 +39,7 @@ class ShareHandlerService {
       contentType = 'image';
       mediaPath = sharedFile.path;
       rawContent = 'صورة مشاركة: ${sharedFile.path.split('/').last}';
-    } else if (sharedFile.type == SharedMediaType.audio || pathLower.endsWith('.mp3') || pathLower.endsWith('.m4a') || pathLower.endsWith('.wav') || pathLower.endsWith('.ogg')) {
+    } else if (pathLower.endsWith('.mp3') || pathLower.endsWith('.m4a') || pathLower.endsWith('.wav') || pathLower.endsWith('.ogg') || pathLower.endsWith('.aac') || pathLower.endsWith('.flac')) {
       contentType = 'audio';
       mediaPath = sharedFile.path;
       rawContent = 'تسجيل صوتي مشارك: ${sharedFile.path.split('/').last}';

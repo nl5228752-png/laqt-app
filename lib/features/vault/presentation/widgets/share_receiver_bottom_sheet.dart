@@ -126,7 +126,7 @@ class _ShareReceiverBottomSheetState extends ConsumerState<ShareReceiverBottomSh
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Center(
             child: Container(
