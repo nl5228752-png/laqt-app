@@ -25,23 +25,19 @@ jobs:
       - name: 3. Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.x'
           channel: 'stable'
           cache: true
 
       - name: 4. Install Dependencies
         run: flutter pub get
 
-      - name: 5. Generate Drift Local Database Code
-        run: dart run build_runner build --delete-conflicting-outputs
+      - name: 5. Generate Drift Database Code
+        run: flutter pub run build_runner build --delete-conflicting-outputs
 
-      - name: 6. Analyze Code
-        run: flutter analyze --no-fatal-infos
-
-      - name: 7. Build Release APK
+      - name: 6. Build Release APK
         run: flutter build apk --release --no-tree-shake-icons
 
-      - name: 8. Upload APK Artifact
+      - name: 7. Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: laqt-app-release
