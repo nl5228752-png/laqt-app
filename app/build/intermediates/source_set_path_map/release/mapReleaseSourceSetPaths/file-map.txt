@@ -1,0 +1,7 @@
+com.unifiedvault.app-pngs-0 C:\Users\Elite\StudioProjects\yemen-transport-hub\app\build\generated\res\pngs\release
+com.unifiedvault.app-resValues-1 C:\Users\Elite\StudioProjects\yemen-transport-hub\app\build\generated\res\resValues\release
+com.unifiedvault.app-packageReleaseResources-2 C:\Users\Elite\StudioProjects\yemen-transport-hub\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+com.unifiedvault.app-packageReleaseResources-3 C:\Users\Elite\StudioProjects\yemen-transport-hub\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+com.unifiedvault.app-release-4 C:\Users\Elite\StudioProjects\yemen-transport-hub\app\build\intermediates\merged_res\release\mergeReleaseResources
+com.unifiedvault.app-main-5 C:\Users\Elite\StudioProjects\yemen-transport-hub\app\src\main\res
+com.unifiedvault.app-release-6 C:\Users\Elite\StudioProjects\yemen-transport-hub\app\src\release\res

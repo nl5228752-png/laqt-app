@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APK - Laqt App
 
 on:
   push:
@@ -9,35 +9,39 @@ on:
 
 jobs:
   build:
+    name: Build Release APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: 1. Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Java Development Kit (JDK)
+      - name: 2. Set up Java Development Kit (JDK 17)
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Set up Flutter
+      - name: 3. Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.x'
           channel: 'stable'
           cache: true
 
-      - name: Get Dependencies
+      - name: 4. Install Dependencies
         run: flutter pub get
 
-      - name: Run Build Runner (Drift DB Generation)
-        run: flutter pub run build_runner build --delete-conflicting-outputs
+      - name: 5. Generate Drift Local Database Code
+        run: dart run build_runner build --delete-conflicting-outputs
 
-      - name: Build Release APK
-        run: flutter build apk --release
+      - name: 6. Analyze Code
+        run: flutter analyze --no-fatal-infos
 
-      - name: Upload APK Artifact
+      - name: 7. Build Release APK
+        run: flutter build apk --release --no-tree-shake-icons
+
+      - name: 8. Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: laqt-app-release
