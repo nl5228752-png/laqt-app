@@ -1,0 +1,7 @@
+com.laqt.app-debug-0 C:\Users\Elite\StudioProjects\yemen-transport-hub\android\app\src\debug\res
+com.laqt.app-main-1 C:\Users\Elite\StudioProjects\yemen-transport-hub\android\app\src\main\res
+com.laqt.app-pngs-2 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\generated\res\pngs\debug
+com.laqt.app-resValues-3 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\generated\res\resValues\debug
+com.laqt.app-packageDebugResources-4 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.laqt.app-packageDebugResources-5 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.laqt.app-debug-6 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\merged_res\debug\mergeDebugResources

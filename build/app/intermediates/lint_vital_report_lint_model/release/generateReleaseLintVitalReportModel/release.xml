@@ -1,0 +1,31 @@
+<variant
+    name="release"
+    package="com.laqt.app"
+    minSdkVersion="23"
+    targetSdkVersion="34"
+    mergedManifest="C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\merged_manifest\release\processReleaseMainManifest\AndroidManifest.xml"
+    manifestMergeReport="C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\outputs\logs\manifest-merger-release-report.txt"
+    proguardFiles="C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\default_proguard_files\global\proguard-android.txt-8.6.1"
+    partialResultsDir="C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\lint_vital_partial_results\release\lintVitalAnalyzeRelease\out">
+  <buildFeatures
+      namespacing="REQUIRED"/>
+  <sourceProviders>
+    <sourceProvider
+        manifests="src\main\AndroidManifest.xml"
+        javaDirectories="src\main\java;src\release\java;src\main\kotlin;src\release\kotlin"
+        resDirectories="src\main\res;src\release\res"
+        assetsDirectories="src\main\assets;src\release\assets"/>
+  </sourceProviders>
+  <testSourceProviders>
+  </testSourceProviders>
+  <testFixturesSourceProviders>
+  </testFixturesSourceProviders>
+  <artifact
+      classOutputs="C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\javac\release\compileReleaseJavaWithJavac\classes;C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\tmp\kotlin-classes\release;C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\kotlinToolingMetadata;C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\compile_and_runtime_not_namespaced_r_class_jar\release\processReleaseResources\R.jar"
+      type="MAIN"
+      applicationId="com.laqt.app"
+      generatedSourceFolders="C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\generated\ap_generated_sources\release\out"
+      generatedResourceFolders="C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\generated\res\resValues\release"
+      desugaredMethodsFiles="C:\Users\Elite\.gradle\caches\9.3.0\transforms\43d182e3cce243715d37e00ea55935ca\workspace\transformed\D8BackportedDesugaredMethods.txt">
+  </artifact>
+</variant>
