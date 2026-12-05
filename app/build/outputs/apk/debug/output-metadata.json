@@ -4,7 +4,7 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "com.unifiedvault.app",
+  "applicationId": "com.laqt.app",
   "variantName": "debug",
   "elements": [
     {

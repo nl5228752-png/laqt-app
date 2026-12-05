@@ -37,7 +37,7 @@ INJECTED from C:\Users\Elite\StudioProjects\yemen-transport-hub\app\src\main\And
 		ADDED from C:\Users\Elite\StudioProjects\yemen-transport-hub\app\src\main\AndroidManifest.xml:9:9-28
 	android:usesCleartextTraffic
 		ADDED from C:\Users\Elite\StudioProjects\yemen-transport-hub\app\src\main\AndroidManifest.xml:10:9-45
-activity#com.unifiedvault.app.MainActivity
+activity#com.laqt.app.MainActivity
 ADDED from C:\Users\Elite\StudioProjects\yemen-transport-hub\app\src\main\AndroidManifest.xml:12:9-40:20
 	android:launchMode
 		ADDED from C:\Users\Elite\StudioProjects\yemen-transport-hub\app\src\main\AndroidManifest.xml:15:13-43

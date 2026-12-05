@@ -4,7 +4,7 @@
     "type": "COMPATIBLE_SCREEN_MANIFEST",
     "kind": "Directory"
   },
-  "applicationId": "com.unifiedvault.app",
+  "applicationId": "com.laqt.app",
   "variantName": "debug",
   "elements": []
 }

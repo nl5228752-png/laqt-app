@@ -1,5 +1,5 @@
-com.unifiedvault.app:color/teal = 0x7f010003
-com.unifiedvault.app:color/sand = 0x7f010002
-com.unifiedvault.app:color/navy = 0x7f010001
-com.unifiedvault.app:style/AppTheme = 0x7f020000
-com.unifiedvault.app:color/ink = 0x7f010000
+com.laqt.app:color/teal = 0x7f010003
+com.laqt.app:color/sand = 0x7f010002
+com.laqt.app:color/navy = 0x7f010001
+com.laqt.app:style/AppTheme = 0x7f020000
+com.laqt.app:color/ink = 0x7f010000
