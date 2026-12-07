@@ -3,6 +3,7 @@ import '../models/saved_item.dart';
 import '../widgets/add_content_sheet.dart';
 import 'item_detail_screen.dart';
 import 'subscription_screen.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,7 +17,7 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _selectedFilter;
   String _searchQuery = '';
 
-  // Realistic Arabic initial items
+  // Realistic Arabic initial items (Stored locally)
   late List<SavedItem> _items;
 
   @override
@@ -115,7 +116,17 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.workspace_premium_rounded, color: Colors.amber, size: 28),
+            icon: const Icon(Icons.settings_outlined, color: Colors.blueGrey, size: 26),
+            tooltip: 'إدارة التخزين و Google Drive',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => SettingsScreen(currentItems: _items)),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.workspace_premium_rounded, color: Colors.amber, size: 26),
             tooltip: 'الباقات والاشتراكات',
             onPressed: () {
               Navigator.push(
@@ -124,7 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
               );
             },
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 6),
         ],
       ),
       body: Column(
