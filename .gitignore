@@ -1,0 +1,12 @@
+# Flutter & Android build outputs
+build/
+.gradle/
+android/.gradle/
+*.apk
+*.aab
+*.jks
+*.keystore
+local.properties
+.idea/
+.vscode/
+.dart_tool/

@@ -2,7 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../../../core/network/supabase_client.dart';
 
 class EdgeFunctionService {
-  final SupabaseClient _supabase;
+  final SupabaseClient? _supabase;
 
   EdgeFunctionService({SupabaseClient? supabase})
       : _supabase = supabase ?? SupabaseService.client;
@@ -14,7 +14,12 @@ class EdgeFunctionService {
     required String rawContent,
     String? mediaUrl,
   }) async {
-    final response = await _supabase.functions.invoke(
+    final client = _supabase;
+    if (client == null) {
+      throw Exception('نظام المعالجة بالذكاء الاصطناعي يتطلب الاتصال بالسحابة');
+    }
+
+    final response = await client.functions.invoke(
       'process-item',
       body: {
         'id': itemId,
@@ -37,8 +42,10 @@ class EdgeFunctionService {
   }
 
   Future<List<double>?> generateQueryEmbedding(String query) async {
+    final client = _supabase;
+    if (client == null) return null;
     try {
-      final response = await _supabase.functions.invoke(
+      final response = await client.functions.invoke(
         'generate-embedding',
         body: {'query': query},
       );

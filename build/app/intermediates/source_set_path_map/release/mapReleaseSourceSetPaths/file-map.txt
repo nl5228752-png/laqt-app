@@ -1,7 +1,0 @@
-com.laqt.app-main-0 C:\Users\Elite\StudioProjects\yemen-transport-hub\android\app\src\main\res
-com.laqt.app-release-1 C:\Users\Elite\StudioProjects\yemen-transport-hub\android\app\src\release\res
-com.laqt.app-pngs-2 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\generated\res\pngs\release
-com.laqt.app-resValues-3 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\generated\res\resValues\release
-com.laqt.app-packageReleaseResources-4 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\incremental\release\packageReleaseResources\merged.dir
-com.laqt.app-packageReleaseResources-5 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\incremental\release\packageReleaseResources\stripped.dir
-com.laqt.app-release-6 C:\Users\Elite\StudioProjects\yemen-transport-hub\build\app\intermediates\merged_res\release\mergeReleaseResources

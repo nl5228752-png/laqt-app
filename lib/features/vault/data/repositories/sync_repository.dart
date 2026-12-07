@@ -6,7 +6,7 @@ import '../models/saved_item_model.dart';
 
 class SyncRepository {
   final AppDatabase _db;
-  final SupabaseClient _supabase;
+  final SupabaseClient? _supabase;
 
   SyncRepository({
     required AppDatabase db,
@@ -26,21 +26,25 @@ class SyncRepository {
   }
 
   Future<void> syncPendingItems(String userId) async {
+    final client = _supabase;
+    if (client == null) return;
     try {
       final unsyncedItems = await _db.getUnsyncedItems(userId);
       if (unsyncedItems.isEmpty) return;
 
       for (var driftData in unsyncedItems) {
         final model = SavedItemModel.fromDrift(driftData);
-        await _supabase.from('saved_items').upsert(model.toSupabaseJson());
+        await client.from('saved_items').upsert(model.toSupabaseJson());
         await _db.markAsSynced(model.id);
       }
     } catch (_) {}
   }
 
   Future<void> fetchRemoteAndSyncLocal(String userId) async {
+    final client = _supabase;
+    if (client == null) return;
     try {
-      final response = await _supabase
+      final response = await client
           .from('saved_items')
           .select()
           .eq('user_id', userId)
@@ -58,8 +62,10 @@ class SyncRepository {
 
   Future<void> deleteItem(String userId, String itemId) async {
     await _db.deleteItem(itemId);
+    final client = _supabase;
+    if (client == null) return;
     try {
-      await _supabase.from('saved_items').delete().eq('id', itemId);
+      await client.from('saved_items').delete().eq('id', itemId);
     } catch (_) {}
   }
 
@@ -74,9 +80,10 @@ class SyncRepository {
       return localData.map((e) => SavedItemModel.fromDrift(e)).toList();
     }
 
-    try {
-      if (queryEmbedding != null && queryEmbedding.isNotEmpty) {
-        final response = await _supabase.rpc('match_items', params: {
+    final client = _supabase;
+    if (client != null && queryEmbedding != null && queryEmbedding.isNotEmpty) {
+      try {
+        final response = await client.rpc('match_items', params: {
           'query_embedding': queryEmbedding,
           'match_threshold': 0.25,
           'match_count': 20,
@@ -88,8 +95,8 @@ class SyncRepository {
             .toList();
 
         return results;
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
 
     final localData = await _db.searchLocal(userId, query);
     return localData.map((e) => SavedItemModel.fromDrift(e)).toList();
