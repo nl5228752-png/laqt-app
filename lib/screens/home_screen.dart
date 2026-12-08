@@ -254,7 +254,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
-            crossAlignment: CrossAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CircleAvatar(
                 radius: 24,
@@ -268,7 +268,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
-                  crossAlignment: CrossAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [

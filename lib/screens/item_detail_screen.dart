@@ -108,7 +108,7 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
-          crossAlignment: CrossAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Header Card
             Card(
@@ -129,7 +129,7 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(
-                        crossAlignment: CrossAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             _currentItem.title,
@@ -185,7 +185,7 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(18),
                 child: Column(
-                  crossAlignment: CrossAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [

@@ -1,8 +1,7 @@
 package com.laqt.app
 
 import android.os.Bundle
-import
-io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterActivity
 
 // TODO: مراجعة أداء الواجهة الرئيسية وربط الشاشات
 class MainActivity: FlutterActivity() {

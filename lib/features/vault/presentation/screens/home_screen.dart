@@ -263,7 +263,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             subtitle: Column(
-              crossAxisAlignment: CrossAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 4),
                 Text(

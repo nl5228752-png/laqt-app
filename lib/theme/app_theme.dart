@@ -25,7 +25,6 @@ class AppTheme {
         centerTitle: true,
         elevation: 0,
         backgroundColor: Colors.transparent,
-        scaffoldBackgroundColor: Colors.transparent,
         titleTextStyle: TextStyle(
           color: Color(0xFF1E293B),
           fontSize: 20,
@@ -33,7 +32,7 @@ class AppTheme {
           fontFamily: 'Tajawal',
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         elevation: 1.5,
         shadowColor: Colors.black.withOpacity(0.05),
         shape: RoundedRectangleBorder(
@@ -90,7 +89,7 @@ class AppTheme {
           fontFamily: 'Tajawal',
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         elevation: 2,
         shadowColor: Colors.black26,
         shape: RoundedRectangleBorder(

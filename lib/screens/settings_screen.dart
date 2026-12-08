@@ -63,28 +63,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
-          crossAlignment: CrossAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Local Storage Card Info
             Card(
               elevation: 0,
-              color: Colors.emerald.shade50,
+              color: Colors.green.shade50,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
-                side: BorderSide(color: Colors.emerald.shade200),
+                side: BorderSide(color: Colors.green.shade200),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(18),
                 child: Row(
                   children: [
                     CircleAvatar(
-                      backgroundColor: Colors.emerald.shade100,
-                      child: const Icon(Icons.phone_android_rounded, color: Colors.emerald),
+                      backgroundColor: Colors.green.shade100,
+                      child: const Icon(Icons.phone_android_rounded, color: Colors.green),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
                       child: Column(
-                        crossAlignment: CrossAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
                             'التخزين المحفوظ محلياً (Offline-First)',
@@ -93,7 +93,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           const SizedBox(height: 4),
                           Text(
                             'جميع المحفوظات والملخصات مخزنة بأمان داخل جوالك بدون سيرفرات خارجية أو تسجيل دخول إجباري.',
-                            style: TextStyle(color: Colors.emerald.shade900, fontSize: 13, height: 1.4),
+                            style: TextStyle(color: Colors.green.shade900, fontSize: 13, height: 1.4),
                           ),
                         ],
                       ),

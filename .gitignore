@@ -7,6 +7,9 @@ android/.gradle/
 *.jks
 *.keystore
 local.properties
+android/key.properties
+/android/key.properties
+key.properties
 .idea/
 .vscode/
 .dart_tool/
