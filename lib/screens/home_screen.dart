@@ -1,71 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../features/vault/data/models/saved_item_model.dart';
+import '../features/vault/presentation/providers/vault_providers.dart';
 import '../models/saved_item.dart';
+import '../services/gemini_api_key.dart';
+import '../services/gemini_service.dart';
 import '../widgets/add_content_sheet.dart';
 import 'item_detail_screen.dart';
 import 'subscription_screen.dart';
 import 'settings_screen.dart';
 
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends ConsumerState<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
   String? _selectedFilter;
   String _searchQuery = '';
-
-  // Realistic Arabic initial items (Stored locally)
-  late List<SavedItem> _items;
-
-  @override
-  void initState() {
-    super.initState();
-    _items = [
-      SavedItem(
-        id: '1',
-        title: 'شرح طريقة تغيير زيت محرك السيارة ودورة التبريد',
-        rawContent: 'https://youtube.com/watch?v=car_maintenance_101',
-        summary: 'فيديو تعليمي يوضح الخطوات العملية لتغيير زيت المحرك، وفحص مستوى الفلتر ودورة مائيات التبريد لمنع الحرارة.',
-        contentType: 'video',
-        autoTags: ['صيانة', 'سيارات', 'زيت', 'فيديو'],
-        createdAt: DateTime.now().subtract(const Duration(hours: 3)),
-        isSynced: true,
-      ),
-      SavedItem(
-        id: '2',
-        title: 'وصفة تحضير القهوة اليمني المعتقة بالهيل والهيل البني',
-        rawContent: 'المقادير: 2 معلقة بن قشر، هيل مطحون، زنجبيل طازج، ماء غالي. يترك على نار هادئة 10 دقائق.',
-        summary: 'ملاحظة تحضير القهوة القشرية التقليدية مع إضافة الهيل والزنجبيل لتحسين المذاق والنكهة الأصيلة.',
-        contentType: 'note',
-        autoTags: ['وصفة', 'قهوة', 'يمني', 'تراث'],
-        createdAt: DateTime.now().subtract(const Duration(days: 1)),
-        isSynced: true,
-      ),
-      SavedItem(
-        id: '3',
-        title: 'دليل شامل لأفضل ممارسات إدارة وتطوير تطبيقات البرمجة',
-        rawContent: 'https://developer.android.com/modern-android-development',
-        summary: 'مقالة تتضمن أفضل المعايير الحديثة في هندسة البرمجيات، إدارة قاعدة البيانات المحلية Offline-First، وتقليل استهلاك الذاكرة.',
-        contentType: 'link',
-        autoTags: ['برمجة', 'أندرويد', 'مقالة', 'تقنية'],
-        createdAt: DateTime.now().subtract(const Duration(days: 2)),
-        isSynced: true,
-      ),
-      SavedItem(
-        id: '4',
-        title: 'ملاحظة صوتية: أفكار وتوصيات اجتماعات المشروع الجديد',
-        rawContent: 'تسجيل صوتي مفرّغ: التوصية الأولى التركيز على تحسين سرعة الأداء، التوصية الثانية تفعيل محرك البحث بالمعنى.',
-        summary: 'تفريغ صوتي ذكي يستعرض أهم القرارات المتفق عليها في اجتماع خطة تطوير النظم السحابية.',
-        contentType: 'audio',
-        autoTags: ['صوت', 'اجتماع', 'تفريغ', 'أفكار'],
-        createdAt: DateTime.now().subtract(const Duration(days: 3)),
-        isSynced: true,
-      ),
-    ];
-  }
 
   @override
   void dispose() {
@@ -73,20 +29,106 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  void _addItem(SavedItem newItem) {
-    setState(() {
-      _items.insert(0, newItem);
-    });
+  Future<String> _addItem(SavedItem newItem) async {
+    final now = DateTime.now();
+    final database = ref.read(appDatabaseProvider);
+    final localItem = SavedItemModel(
+      id: newItem.id,
+      userId: 'guest_user',
+      title: newItem.title,
+      rawContent: newItem.rawContent,
+      summary: '',
+      contentType: newItem.contentType,
+      autoTags: const [],
+      mediaUrl: newItem.mediaUrl,
+      isSynced: false,
+      isPendingAi: true,
+      createdAt: newItem.createdAt,
+      updatedAt: now,
+    );
+
+    await database.insertOrUpdateItem(localItem.toDriftCompanion());
+
+    try {
+      if (!GeminiApiKey.isConfigured) {
+        return 'تم الحفظ محلياً. نسخة التطبيق هذه غير مهيأة للاتصال بـ Gemini.';
+      }
+
+      final analysis = await GeminiService().summarize(
+        apiKey: GeminiApiKey.value,
+        contentType: newItem.contentType,
+        content: newItem.rawContent,
+        title: newItem.title,
+      );
+      final analyzedItem = SavedItemModel(
+        id: localItem.id,
+        userId: localItem.userId,
+        title: analysis.title.isEmpty ? localItem.title : analysis.title,
+        rawContent: localItem.rawContent,
+        summary: analysis.summary,
+        contentType: localItem.contentType,
+        autoTags: analysis.tags,
+        mediaUrl: localItem.mediaUrl,
+        isSynced: false,
+        isPendingAi: false,
+        createdAt: localItem.createdAt,
+        updatedAt: DateTime.now(),
+      );
+      await database.insertOrUpdateItem(analyzedItem.toDriftCompanion());
+      return 'حُفظ العنصر محلياً وأُنشئ ملخصه ووسومه بواسطة Gemini.';
+    } on GeminiException catch (error) {
+      return 'حُفظ العنصر محلياً، لكن تعذّر تحليل المحتوى: ${error.message}';
+    } catch (error) {
+      return 'حُفظ العنصر محلياً، لكن تعذّر تحليل المحتوى: $error';
+    }
   }
 
-  void _deleteItem(String id) {
-    setState(() {
-      _items.removeWhere((item) => item.id == id);
-    });
+  Future<void> _deleteItem(String id) async {
+    await ref.read(appDatabaseProvider).deleteItem(id);
   }
 
-  List<SavedItem> get _filteredItems {
-    return _items.where((item) {
+  Future<SavedItem> _reanalyzeItem(SavedItem item) async {
+    if (!GeminiApiKey.isConfigured) {
+      throw const GeminiException(
+        'مفتاح Gemini غير مضبوط في نسخة التطبيق الحالية.',
+      );
+    }
+
+    final analysis = await GeminiService().summarize(
+      apiKey: GeminiApiKey.value,
+      contentType: item.contentType,
+      content: item.rawContent,
+      title: item.title,
+    );
+    final updatedItem = item.copyWith(
+      title: analysis.title.isEmpty ? item.title : analysis.title,
+      summary: analysis.summary,
+      autoTags: analysis.tags,
+      isSynced: false,
+    );
+    final database = ref.read(appDatabaseProvider);
+    final now = DateTime.now();
+    await database.insertOrUpdateItem(
+      SavedItemModel(
+        id: updatedItem.id,
+        userId: 'guest_user',
+        title: updatedItem.title,
+        rawContent: updatedItem.rawContent,
+        summary: updatedItem.summary,
+        contentType: updatedItem.contentType,
+        autoTags: updatedItem.autoTags,
+        mediaUrl: updatedItem.mediaUrl,
+        isSynced: false,
+        isPendingAi: false,
+        createdAt: updatedItem.createdAt,
+        updatedAt: now,
+      ).toDriftCompanion(),
+    );
+    return updatedItem;
+  }
+
+  List<SavedItem> _filteredItems(List<SavedItem> items) {
+    return items.where((item) {
       final matchesFilter = _selectedFilter == null || item.contentType == _selectedFilter;
       final query = _searchQuery.trim().toLowerCase();
       if (query.isEmpty) return matchesFilter;
@@ -100,9 +142,25 @@ class _HomeScreenState extends State<HomeScreen> {
     }).toList();
   }
 
+  SavedItem _toSavedItem(SavedItemModel item) {
+    return SavedItem(
+      id: item.id,
+      title: item.title ?? item.rawContent,
+      rawContent: item.rawContent,
+      summary: item.summary ?? '',
+      contentType: item.contentType,
+      autoTags: item.autoTags,
+      createdAt: item.createdAt,
+      isSynced: item.isSynced,
+      mediaUrl: item.mediaUrl,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final primaryColor = Theme.of(context).colorScheme.primary;
+    const userId = 'guest_user';
+    final vaultStream = ref.watch(localVaultStreamProvider(userId));
 
     return Scaffold(
       appBar: AppBar(
@@ -121,7 +179,11 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => SettingsScreen(currentItems: _items)),
+                MaterialPageRoute(
+                  builder: (_) => SettingsScreen(
+                    database: ref.read(appDatabaseProvider),
+                  ),
+                ),
               );
             },
           ),
@@ -183,16 +245,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // Item List
           Expanded(
-            child: _filteredItems.isEmpty
-                ? _buildEmptyState()
-                : ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    itemCount: _filteredItems.length,
-                    itemBuilder: (context, index) {
-                      final item = _filteredItems[index];
-                      return _buildItemCard(item);
-                    },
-                  ),
+            child: vaultStream.when(
+              data: (rows) {
+                final items = _filteredItems(rows.map(_toSavedItem).toList());
+                if (items.isEmpty) return _buildEmptyState();
+                return ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  itemCount: items.length,
+                  itemBuilder: (context, index) => _buildItemCard(items[index]),
+                );
+              },
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (error, stackTrace) => Center(
+                child: Text('تعذر تحميل العناصر المحفوظة: $error'),
+              ),
+            ),
           ),
         ],
       ),
@@ -247,6 +314,7 @@ class _HomeScreenState extends State<HomeScreen> {
               builder: (_) => ItemDetailScreen(
                 item: item,
                 onDelete: _deleteItem,
+                onAnalyze: _reanalyzeItem,
               ),
             ),
           );

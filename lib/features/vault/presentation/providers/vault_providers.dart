@@ -20,6 +20,14 @@ final vaultStreamProvider = StreamProvider.family<List<SavedItemModel>, String>(
   return repository.watchLocalItems(userId);
 });
 
+final localVaultStreamProvider =
+    StreamProvider.family<List<SavedItemModel>, String>((ref, userId) {
+  final database = ref.watch(appDatabaseProvider);
+  return database.watchAllItems(userId).map(
+        (items) => items.map(SavedItemModel.fromDrift).toList(),
+      );
+});
+
 final searchQueryProvider = StateProvider<String>((ref) => '');
 final selectedTypeFilterProvider = StateProvider<String?>((ref) => null);
 

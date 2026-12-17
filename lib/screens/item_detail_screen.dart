@@ -4,12 +4,14 @@ import '../models/saved_item.dart';
 
 class ItemDetailScreen extends StatefulWidget {
   final SavedItem item;
-  final Function(String itemId)? onDelete;
+  final Future<void> Function(String itemId)? onDelete;
+  final Future<SavedItem> Function(SavedItem item)? onAnalyze;
 
   const ItemDetailScreen({
     super.key,
     required this.item,
     this.onDelete,
+    this.onAnalyze,
   });
 
   @override
@@ -18,6 +20,7 @@ class ItemDetailScreen extends StatefulWidget {
 
 class _ItemDetailScreenState extends State<ItemDetailScreen> {
   late SavedItem _currentItem;
+  bool _isAnalyzing = false;
 
   @override
   void initState() {
@@ -62,6 +65,32 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
     );
   }
 
+  Future<void> _reanalyze() async {
+    final onAnalyze = widget.onAnalyze;
+    if (onAnalyze == null) return;
+    setState(() => _isAnalyzing = true);
+    try {
+      final updatedItem = await onAnalyze(_currentItem);
+      if (!mounted) return;
+      setState(() {
+        _currentItem = updatedItem;
+        _isAnalyzing = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('تم تحليل المحتوى وحفظ النتيجة محلياً.')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _isAnalyzing = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('تعذر التحليل: $error'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final primaryColor = Theme.of(context).colorScheme.primary;
@@ -91,8 +120,20 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
                     ),
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(backgroundColor: Colors.red, foregroundColor: Colors.white),
-                      onPressed: () {
-                        widget.onDelete?.call(_currentItem.id);
+                      onPressed: () async {
+                        try {
+                          await widget.onDelete?.call(_currentItem.id);
+                        } catch (error) {
+                          if (ctx.mounted) {
+                            ScaffoldMessenger.of(ctx).showSnackBar(
+                              SnackBar(
+                                content: Text('تعذر حذف العنصر محلياً: $error'),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                          }
+                          return;
+                        }
                         Navigator.pop(ctx); // Close dialog
                         Navigator.pop(context); // Close detail screen
                       },
@@ -173,6 +214,29 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
               ),
             ),
             const SizedBox(height: 20),
+
+            if (_currentItem.summary.trim().isEmpty &&
+                widget.onAnalyze != null) ...[
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: _isAnalyzing ? null : _reanalyze,
+                  icon: _isAnalyzing
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.auto_awesome_rounded),
+                  label: Text(
+                    _isAnalyzing
+                        ? 'جارٍ التحليل بواسطة Gemini...'
+                        : 'إعادة المحاولة مع Gemini',
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
 
             // AI Summary Card
             Card(

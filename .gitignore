@@ -7,6 +7,8 @@ android/.gradle/
 *.jks
 *.keystore
 local.properties
+/gemini-api-key.json
+/gemini_config.json
 android/key.properties
 /android/key.properties
 key.properties
