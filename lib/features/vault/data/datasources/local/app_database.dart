@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
+import 'package:drift/native.dart';
 
 part 'app_database.g.dart';
 
@@ -25,6 +28,8 @@ class SavedItems extends Table {
 @DriftDatabase(tables: [SavedItems])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(_openConnection());
+
+  AppDatabase.fromBackupFile(File file) : super(NativeDatabase(file));
 
   @override
   int get schemaVersion => 1;
@@ -58,6 +63,31 @@ class AppDatabase extends _$AppDatabase {
 
   Future<void> deleteItem(String itemId) async {
     await (delete(savedItems)..where((tbl) => tbl.id.equals(itemId))).go();
+  }
+
+  Future<int> countItems() async {
+    final rows = await select(savedItems).get();
+    return rows.length;
+  }
+
+  Future<void> exportToFile(File file) async {
+    final escapedPath = file.path.replaceAll("'", "''");
+    await customStatement("VACUUM INTO '$escapedPath'");
+  }
+
+  Future<int> restoreFromFile(File file) async {
+    final backupDatabase = AppDatabase.fromBackupFile(file);
+    try {
+      final items = await backupDatabase.select(backupDatabase.savedItems).get();
+      await transaction(() async {
+        for (final item in items) {
+          await into(savedItems).insertOnConflictUpdate(item);
+        }
+      });
+      return items.length;
+    } finally {
+      await backupDatabase.close();
+    }
   }
 
   Future<List<SavedItemData>> searchLocal(String userId, String query) {

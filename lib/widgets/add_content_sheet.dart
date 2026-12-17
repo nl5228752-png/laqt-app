@@ -3,11 +3,14 @@ import 'package:uuid/uuid.dart';
 import '../models/saved_item.dart';
 
 class AddContentSheet extends StatefulWidget {
-  final Function(SavedItem item) onItemAdded;
+  final Future<String> Function(SavedItem item) onItemAdded;
 
   const AddContentSheet({super.key, required this.onItemAdded});
 
-  static void show(BuildContext context, {required Function(SavedItem item) onItemAdded}) {
+  static void show(
+    BuildContext context, {
+    required Future<String> Function(SavedItem item) onItemAdded,
+  }) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -49,9 +52,6 @@ class _AddContentSheetState extends State<AddContentSheet> {
 
     setState(() => _isProcessing = true);
 
-    // Simulate AI extraction & summarization
-    await Future.delayed(const Duration(milliseconds: 900));
-
     String generatedTitle = _titleController.text.trim();
     if (generatedTitle.isEmpty) {
       if (_selectedType == 'link' || _selectedType == 'video') {
@@ -65,38 +65,37 @@ class _AddContentSheetState extends State<AddContentSheet> {
       id: const Uuid().v4(),
       title: generatedTitle,
       rawContent: rawText,
-      summary: 'ملخص ذكي تلقائي: تم استخراج النقاط الرئيسية وتحليل المحتوى بواسطة نموذج الذكاء الاصطناعي.',
+      summary: '',
       contentType: _selectedType,
-      autoTags: _getAutoTags(_selectedType, rawText),
+      autoTags: const [],
       createdAt: DateTime.now(),
-      isSynced: true,
+      isSynced: false,
     );
 
-    widget.onItemAdded(newItem);
+    late final String statusMessage;
+    try {
+      statusMessage = await widget.onItemAdded(newItem);
+    } catch (error) {
+      if (mounted) {
+        setState(() => _isProcessing = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('تعذر حفظ العنصر محلياً: $error'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+      return;
+    }
 
     if (mounted) {
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('تم الحفظ والتحليل بالذكاء الاصطناعي بنجاح ⚡'),
+          content: Text(statusMessage),
           backgroundColor: Theme.of(context).colorScheme.primary,
         ),
       );
-    }
-  }
-
-  List<String> _getAutoTags(String type, String content) {
-    switch (type) {
-      case 'video':
-        return ['فيديو', 'يوتيوب', 'تعلم'];
-      case 'link':
-        return ['رابط', 'مقالة', 'مرجع'];
-      case 'audio':
-        return ['صوت', 'تفريغ', 'تسجيل'];
-      case 'image':
-        return ['صورة', 'مخطط', 'ملاحظات'];
-      default:
-        return ['ملاحظة', 'أفكار', 'مهم'];
     }
   }
 
@@ -165,6 +164,15 @@ class _AddContentSheetState extends State<AddContentSheet> {
               prefixIcon: Icon(Icons.paste_rounded),
             ),
           ),
+          const SizedBox(height: 8),
+          Text(
+            'عند الضغط على التحليل، يُرسل النص إلى Google Gemini. إذا لم يكن المفتاح محفوظاً، سيُحفظ المحتوى محلياً فقط.',
+            style: TextStyle(
+              color: Colors.grey.shade700,
+              fontSize: 12,
+              height: 1.4,
+            ),
+          ),
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
@@ -186,7 +194,9 @@ class _AddContentSheetState extends State<AddContentSheet> {
                     )
                   : const Icon(Icons.auto_awesome_rounded),
               label: Text(
-                _isProcessing ? 'جاري التحليل والحفظ...' : 'حفظ وتحليل بالذكاء الاصطناعي ⚡',
+                _isProcessing
+                    ? 'جارٍ الحفظ والتحليل...'
+                    : 'حفظ وتحليل بـ Gemini ⚡',
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
