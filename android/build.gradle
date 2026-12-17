@@ -9,6 +9,9 @@ rootProject.buildDir = '../build'
 
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions.jvmTarget = JavaVersion.VERSION_17.toString()
+    }
     afterEvaluate { project ->
         if (project.hasProperty('android')) {
             project.android {
