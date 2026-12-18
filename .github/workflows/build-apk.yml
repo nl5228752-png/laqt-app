@@ -28,6 +28,18 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 -c 'import json, os; fd=os.open("gemini_config.json", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); f=os.fdopen(fd, "w"); json.dump({"GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY", "")}, f); f.close()'
+      - name: Prepare test release signing
+        run: |
+          keytool -genkeypair -v \
+            -keystore android/debug-keystore.jks \
+            -storepass android \
+            -keypass android \
+            -alias androiddebugkey \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000
+          printf 'storePassword=android\nkeyPassword=android\nkeyAlias=androiddebugkey\nstoreFile=debug-keystore.jks\n' > android/key.properties
       - run: flutter pub get
       - run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter build apk --debug --dart-define-from-file=gemini_config.json
