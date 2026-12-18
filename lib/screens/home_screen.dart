@@ -50,12 +50,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     await database.insertOrUpdateItem(localItem.toDriftCompanion());
 
     try {
-      if (!GeminiApiKey.isConfigured) {
-        return 'تم الحفظ محلياً. نسخة التطبيق هذه غير مهيأة للاتصال بـ Gemini.';
+      final apiKey = await GeminiApiKey.instance.effectiveKey();
+      if (apiKey.isEmpty) {
+        return 'تم الحفظ محلياً. أضف مفتاح Gemini من الإعدادات لتفعيل التحليل.';
       }
 
       final analysis = await GeminiService().summarize(
-        apiKey: GeminiApiKey.value,
+        apiKey: apiKey,
         contentType: newItem.contentType,
         content: newItem.rawContent,
         title: newItem.title,
@@ -88,14 +89,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<SavedItem> _reanalyzeItem(SavedItem item) async {
-    if (!GeminiApiKey.isConfigured) {
+    final apiKey = await GeminiApiKey.instance.effectiveKey();
+    if (apiKey.isEmpty) {
       throw const GeminiException(
-        'مفتاح Gemini غير مضبوط في نسخة التطبيق الحالية.',
+        'مفتاح Gemini غير مضبوط. أضفه من الإعدادات ثم حاول مجدداً.',
       );
     }
 
     final analysis = await GeminiService().summarize(
-      apiKey: GeminiApiKey.value,
+      apiKey: apiKey,
       contentType: item.contentType,
       content: item.rawContent,
       title: item.title,
@@ -175,14 +177,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined, color: Colors.blueGrey, size: 26),
-            tooltip: 'إدارة التخزين و Google Drive',
+            tooltip: 'الإعدادات',
             onPressed: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => SettingsScreen(
-                    database: ref.read(appDatabaseProvider),
-                  ),
+                  builder: (_) => const SettingsScreen(),
                 ),
               );
             },

@@ -4,22 +4,23 @@
 
 - Added direct Gemini `generateContent` integration using
   `gemini-2.5-flash`; analysis results are saved to local SQLite.
-- Added automatic analysis on save when a build-time key is configured, plus
-  a retry action for saved items when analysis fails.
-- Removed the Gemini key-entry UI. The key is provided at build time through
+- Added automatic analysis on save when an effective Gemini key is configured,
+  plus a retry action for saved items when analysis fails.
+- Added Settings controls to save, test, and remove a Gemini key using secure
+  on-device storage. A saved key takes precedence over an optional build-time
   `GEMINI_API_KEY`.
 - Added `gemini_config.json` to the repository's ignore rules. Its local copy
   is currently empty and contains no API key.
-- Updated Android build workflows to read the key from the GitHub Actions
-  secret `GEMINI_API_KEY`, generate the ignored config on the runner, and pass
-  it to Flutter builds without printing it.
+- Updated Android build workflows to accept the GitHub Actions secret
+  `GEMINI_API_KEY` optionally, generate the ignored config on the runner, and
+  pass it to Flutter builds without printing it.
 - Added tests for Gemini request/response parsing and SQLite backup restore.
 - No API key has been committed or included in source files.
 
 ## Deferred until the computer is available
 
-- Put a newly rotated Gemini key in the local ignored `gemini_config.json`,
-  or add it as the repository Actions secret `GEMINI_API_KEY`.
+- Optionally configure a build-time Gemini key in the local ignored
+  `gemini_config.json` or repository Actions secret `GEMINI_API_KEY`.
 - Run Flutter tests and Android debug/release builds.
 - Test a real Gemini connection and analyze a real text, then verify the
   generated title, summary, and tags are persisted in SQLite.

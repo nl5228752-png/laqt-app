@@ -28,15 +28,11 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Prepare local Gemini build configuration
+      - name: Prepare optional Gemini build configuration
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::error::Set the GEMINI_API_KEY repository secret before building."
-            exit 1
-          fi
-          python3 -c 'import json, os; fd=os.open("gemini_config.json", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); f=os.fdopen(fd, "w"); json.dump({"GEMINI_API_KEY": os.environ["GEMINI_API_KEY"]}, f); f.close()'
+          python3 -c 'import json, os; fd=os.open("gemini_config.json", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); f=os.fdopen(fd, "w"); json.dump({"GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY", "")}, f); f.close()'
 
       - name: Install dependencies
         run: flutter pub get
