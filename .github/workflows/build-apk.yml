@@ -38,9 +38,3 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
-      - uses: actions/upload-artifact@v4
-        with:
-          name: laqt-generated-drift-source
-          path: lib/features/vault/data/datasources/local/app_database.g.dart
-          if-no-files-found: error
-          retention-days: 1
