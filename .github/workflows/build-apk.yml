@@ -29,6 +29,7 @@ jobs:
         run: |
           python3 -c 'import json, os; fd=os.open("gemini_config.json", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); f=os.fdopen(fd, "w"); json.dump({"GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY", "")}, f); f.close()'
       - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter build apk --debug --dart-define-from-file=gemini_config.json
       - run: flutter build apk --release --dart-define-from-file=gemini_config.json
       - uses: actions/upload-artifact@v4
@@ -37,3 +38,9 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laqt-generated-drift-source
+          path: lib/features/vault/data/datasources/local/app_database.g.dart
+          if-no-files-found: error
+          retention-days: 1
