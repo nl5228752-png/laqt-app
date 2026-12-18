@@ -8,7 +8,6 @@ import '../../data/datasources/remote/edge_function_service.dart';
 import '../../data/models/saved_item_model.dart';
 import '../providers/vault_providers.dart';
 import 'item_detail_screen.dart';
-import '../../../subscription/presentation/screens/subscription_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -124,15 +123,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       appBar: AppBar(
         title: const Text('لقط ⚡'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.workspace_premium_rounded, color: Colors.amber),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const SubscriptionScreen()),
-              );
-            },
-          ),
           IconButton(
             icon: const Icon(Icons.refresh_rounded),
             onPressed: () {

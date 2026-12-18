@@ -8,7 +8,6 @@ import '../services/gemini_api_key.dart';
 import '../services/gemini_service.dart';
 import '../widgets/add_content_sheet.dart';
 import 'item_detail_screen.dart';
-import 'subscription_screen.dart';
 import 'settings_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -184,16 +183,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 MaterialPageRoute(
                   builder: (_) => const SettingsScreen(),
                 ),
-              );
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.workspace_premium_rounded, color: Colors.amber, size: 26),
-            tooltip: 'الباقات والاشتراكات',
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const SubscriptionScreen()),
               );
             },
           ),
