@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/network/supabase_client.dart';
 import '../../data/datasources/local/app_database.dart';
 import '../../data/models/saved_item_model.dart';
 import '../../data/repositories/sync_repository.dart';
