@@ -33,7 +33,7 @@ dependencies:
   intl: any
 
   # Android Share Intent Integration
-  receive_sharing_intent: ^1.8.1
+  receive_sharing_intent: 1.8.1
 
   # UI & Styling
   google_fonts: ^6.2.1
