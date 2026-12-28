@@ -1,4 +1,4 @@
-name: Build Flutter APK (Release)
+name: Build Flutter APK (Debug)
 
 on:
   push:
@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   build:
-    name: Build & Release APK
+    name: Build Debug APK
     runs-on: ubuntu-latest
 
     steps:
@@ -42,32 +42,19 @@ jobs:
         run: |
           python3 -c 'import json, os; fd=os.open("gemini_config.json", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600); f=os.fdopen(fd, "w"); json.dump({"GEMINI_API_KEY": os.environ.get("GEMINI_API_KEY", "")}, f); f.close()'
 
-      - name: Prepare temporary release signing
-        run: |
-          keytool -genkeypair -v \
-            -keystore android/debug-keystore.jks \
-            -storepass android \
-            -keypass android \
-            -alias androiddebugkey \
-            -dname "CN=Android Debug,O=Android,C=US" \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000
-          printf 'storePassword=android\nkeyPassword=android\nkeyAlias=androiddebugkey\nstoreFile=../debug-keystore.jks\n' > android/key.properties
-
       - name: Install dependencies
         run: flutter pub get
 
       - name: Generate Drift code
         run: dart run build_runner build --delete-conflicting-outputs
 
-      - name: Build Release APK
-        run: flutter build apk --release --android-skip-build-dependency-validation --dart-define-from-file=gemini_config.json
+      - name: Build Debug APK
+        run: flutter build apk --debug --android-skip-build-dependency-validation --dart-define-from-file=gemini_config.json
 
-      - name: Upload Release APK Artifact
+      - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: laqt-app-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: laqt-app-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 14
